@@ -1,0 +1,1101 @@
+[gd_scene format=3 uid="uid://bl286eelf3u83"]
+
+[ext_resource type="Texture2D" uid="uid://qllue12ufm8d" path="res://assets/graphics/crino/spritesheet.png" id="1_3hojx"]
+[ext_resource type="Script" uid="uid://cq20qj35l45kg" path="res://scenes/characters/crino/crino.gd" id="1_s03lr"]
+
+[sub_resource type="Animation" id="Animation_s03lr"]
+resource_name = "Idel"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crino/Node2D/Idle:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+
+[sub_resource type="Animation" id="Animation_imrc1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crino/Node2D/Idle:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crino:is_hover")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Crino:can_break")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Crino:is_flashstep")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Crino:last_action")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_lodjj"]
+resource_name = "Walk"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crino/Node2D/Idle:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [17, 13, 14, 15, 18, 19]
+}
+
+[sub_resource type="Animation" id="Animation_3p1tu"]
+resource_name = "attack"
+length = 0.56666666
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crino/Node2D/Idle:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333336, 0.19999999, 0.26666668, 0.33333334, 0.4, 0.46666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [52, 53, 54, 55, 56, 57, 58, 59]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crino")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.033333335, 0.23333333, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [],
+"method": &"choos_attack_area"
+}, {
+"args": [],
+"method": &"is_hit"
+}, {
+"args": [],
+"method": &"hit_end"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Crino:can_break")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.36666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Crino:last_action")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.56666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 0]
+}
+
+[sub_resource type="Animation" id="Animation_gxwgr"]
+resource_name = "attackG2"
+length = 0.8333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crino/Node2D/Idle:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.2, 0.26666668, 0.33333334, 0.4, 0.46666667, 0.53333336, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [77, 78, 79, 80, 81, 82, 83, 86, 87, 88]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crino:last_action")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [2, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Crino:can_break")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Crino")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.033333335, 0.26666668, 0.73333335),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [],
+"method": &"choos_attack_area"
+}, {
+"args": [],
+"method": &"is_hit"
+}, {
+"args": [],
+"method": &"hit_end"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_f4o7o"]
+resource_name = "attackG3"
+length = 0.8333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crino/Node2D/Idle:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666668, 0.13333334, 0.2, 0.26666668, 0.33333334, 0.4, 0.46666667, 0.53333336, 0.6, 0.6666667, 0.73333335),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crino:last_action")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [3, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Crino:can_break")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Crino")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.033333335, 0.33333334, 0.6333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [],
+"method": &"choos_attack_area"
+}, {
+"args": [],
+"method": &"is_hit"
+}, {
+"args": [],
+"method": &"hit_end"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_76qea"]
+resource_name = "attackS"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crino/Node2D/Idle:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666668, 0.13333334, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [101, 102, 103, 104]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crino:is_hover")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Crino:can_break")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Crino:last_action")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="Animation" id="Animation_th1kh"]
+resource_name = "attackS_end"
+length = 0.33333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crino/Node2D/Idle:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666668, 0.13333334, 0.2, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [111, 112, 113, 114, 115]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crino:is_hover")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Crino:can_break")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.33333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Crino:last_action")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.33333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [6, 0]
+}
+
+[sub_resource type="Animation" id="Animation_gfqh3"]
+resource_name = "attackS_middle"
+length = 0.26666668
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crino/Node2D/Idle:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [107, 108, 109, 110]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crino:is_hover")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Crino:can_break")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Crino:last_action")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+
+[sub_resource type="Animation" id="Animation_ampy3"]
+resource_name = "attackW"
+length = 0.8333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crino/Node2D/Idle:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666666, 0.13333334, 0.2, 0.26666668, 0.33333334, 0.4, 0.46666667, 0.53333336, 0.6, 0.6666667, 0.73333335),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crino")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.033333335, 0.13333334, 0.16666667, 0.4, 0.43333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"choos_attack_area"
+}, {
+"args": [],
+"method": &"attackW_move_start"
+}, {
+"args": [],
+"method": &"is_hit"
+}, {
+"args": [],
+"method": &"attackW_move_end"
+}, {
+"args": [],
+"method": &"hit_end"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Crino:can_break")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(-0.033333335, 0, 0.8333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Crino:last_action")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.8333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [7, 0]
+}
+
+[sub_resource type="Animation" id="Animation_3wvjm"]
+resource_name = "flashstep"
+length = 0.23333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crino/Node2D/Idle:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [37, 38, 39, 40, 50, 51]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crino:can_break")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Crino:is_flashstep")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.06666667, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_j82pg"]
+resource_name = "jump"
+length = 0.93333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crino/Node2D/Idle:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.25, 0.4, 0.6, 0.65, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [24, 25, 26, 28, 30, 32, 34]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crino:last_action")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.93333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [9, 0]
+}
+
+[sub_resource type="Animation" id="Animation_yjg5n"]
+resource_name = "shoot"
+length = 0.6333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crino/Node2D/Idle:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.33333334, 0.4, 0.43333334, 0.46666667, 0.5, 0.56666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crino")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"shoot"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Crino:is_hover")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Crino:can_break")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_i71h6"]
+resource_name = "shootS"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crino/Node2D/Idle:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666668, 0.13333334, 0.2, 0.26666668, 0.33333334, 0.4, 0.46666667, 0.53333336, 0.6, 0.6666667, 0.73333335, 0.8, 0.8666667, 0.93333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crino:is_hover")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Crino:can_break")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Crino")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.6666667),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"shootS"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_cobgs"]
+resource_name = "shootW"
+length = 0.93333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crino/Node2D/Idle:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666668, 0.13333334, 0.2, 0.26666668, 0.33333334, 0.4, 0.46666667, 0.53333336, 0.6, 0.6666667, 0.73333335, 0.8, 0.8666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crino")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.06666667, 0.46666667),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"shootW_start"
+}, {
+"args": [],
+"method": &"shootW_fire"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Crino:is_hover")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.93333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Crino:can_break")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.93333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_ntefl"]
+resource_name = "shoot_air"
+length = 0.6333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crino/Node2D/Idle:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.33333334, 0.4, 0.43333334, 0.46666667, 0.5, 0.56666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crino")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"shoot_air"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Crino:is_hover")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Crino:can_break")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lodjj"]
+_data = {
+&"Idle": SubResource("Animation_s03lr"),
+&"RESET": SubResource("Animation_imrc1"),
+&"Walk": SubResource("Animation_lodjj"),
+&"attackG1": SubResource("Animation_3p1tu"),
+&"attackG2": SubResource("Animation_gxwgr"),
+&"attackG3": SubResource("Animation_f4o7o"),
+&"attackS_Start": SubResource("Animation_76qea"),
+&"attackS_end": SubResource("Animation_th1kh"),
+&"attackS_middle": SubResource("Animation_gfqh3"),
+&"attackW": SubResource("Animation_ampy3"),
+&"flashstep": SubResource("Animation_3wvjm"),
+&"jump": SubResource("Animation_j82pg"),
+&"shoot": SubResource("Animation_yjg5n"),
+&"shootS": SubResource("Animation_i71h6"),
+&"shootW": SubResource("Animation_cobgs"),
+&"shoot_air": SubResource("Animation_ntefl")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lodjj"]
+animation = &"attackG1"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yjg5n"]
+animation = &"attackG2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_76qea"]
+animation = &"attackG3"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_th1kh"]
+animation = &"attackS_Start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3wvjm"]
+animation = &"attackS_end"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_f4o7o"]
+animation = &"attackS_middle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gfqh3"]
+animation = &"attackW"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3p1tu"]
+animation = &"flashstep"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s03lr"]
+animation = &"jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gxwgr"]
+animation = &"shoot"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ntefl"]
+animation = &"shootS"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i71h6"]
+animation = &"shootW"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ampy3"]
+animation = &"shoot_air"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_s03lr"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yjg5n"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gxwgr"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f4o7o"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gfqh3"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ampy3"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_imrc1"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ntefl"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i71h6"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cobgs"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2wjsq"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_heo1l"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qh5tv"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vb0xk"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8sxed"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_76qea"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_th1kh"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a1uho"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hbwf2"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_n5t50"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b8bwo"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_d4tn3"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hs11t"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jw1rf"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_imrc1"]
+states/End/position = Vector2(1200, -82.44445)
+states/Start/position = Vector2(-19.33333, -64.22221)
+states/attackG1/node = SubResource("AnimationNodeAnimation_lodjj")
+states/attackG1/position = Vector2(339.88812, -83.66667)
+states/attackG2/node = SubResource("AnimationNodeAnimation_yjg5n")
+states/attackG2/position = Vector2(317.66443, -201.11113)
+states/attackG3/node = SubResource("AnimationNodeAnimation_76qea")
+states/attackG3/position = Vector2(517.6645, -128.66669)
+states/attackS_Start/node = SubResource("AnimationNodeAnimation_th1kh")
+states/attackS_Start/position = Vector2(172.62453, 151.00002)
+states/attackS_end/node = SubResource("AnimationNodeAnimation_3wvjm")
+states/attackS_end/position = Vector2(709.2912, 171.23091)
+states/attackS_middle/node = SubResource("AnimationNodeAnimation_f4o7o")
+states/attackS_middle/position = Vector2(389.95786, 186.56424)
+states/attackW/node = SubResource("AnimationNodeAnimation_gfqh3")
+states/attackW/position = Vector2(594.6245, -447)
+states/flashstep/node = SubResource("AnimationNodeAnimation_3p1tu")
+states/flashstep/position = Vector2(341, 18.666664)
+states/jump/node = SubResource("AnimationNodeAnimation_s03lr")
+states/jump/position = Vector2(358.66666, 100.44444)
+states/shoot/node = SubResource("AnimationNodeAnimation_gxwgr")
+states/shoot/position = Vector2(264.63785, -299.24503)
+states/shootS/node = SubResource("AnimationNodeAnimation_ntefl")
+states/shootS/position = Vector2(89.62454, -379.76913)
+states/shootW/node = SubResource("AnimationNodeAnimation_i71h6")
+states/shootW/position = Vector2(24.291199, -299.03418)
+states/shoot_air/node = SubResource("AnimationNodeAnimation_ampy3")
+states/shoot_air/position = Vector2(264.62454, -398.76913)
+transitions = ["jump", "End", SubResource("AnimationNodeStateMachineTransition_s03lr"), "Start", "jump", SubResource("AnimationNodeStateMachineTransition_yjg5n"), "Start", "flashstep", SubResource("AnimationNodeStateMachineTransition_gxwgr"), "flashstep", "End", SubResource("AnimationNodeStateMachineTransition_f4o7o"), "Start", "shoot", SubResource("AnimationNodeStateMachineTransition_gfqh3"), "shoot", "End", SubResource("AnimationNodeStateMachineTransition_ampy3"), "Start", "attackG1", SubResource("AnimationNodeStateMachineTransition_imrc1"), "attackG1", "End", SubResource("AnimationNodeStateMachineTransition_ntefl"), "attackG1", "attackG2", SubResource("AnimationNodeStateMachineTransition_i71h6"), "attackG2", "attackG3", SubResource("AnimationNodeStateMachineTransition_cobgs"), "attackG2", "End", SubResource("AnimationNodeStateMachineTransition_2wjsq"), "attackG3", "End", SubResource("AnimationNodeStateMachineTransition_heo1l"), "Start", "attackW", SubResource("AnimationNodeStateMachineTransition_qh5tv"), "attackW", "End", SubResource("AnimationNodeStateMachineTransition_vb0xk"), "Start", "attackS_Start", SubResource("AnimationNodeStateMachineTransition_8sxed"), "attackS_Start", "attackS_middle", SubResource("AnimationNodeStateMachineTransition_76qea"), "attackS_middle", "attackS_end", SubResource("AnimationNodeStateMachineTransition_th1kh"), "attackS_end", "End", SubResource("AnimationNodeStateMachineTransition_a1uho"), "Start", "shoot_air", SubResource("AnimationNodeStateMachineTransition_hbwf2"), "shoot_air", "End", SubResource("AnimationNodeStateMachineTransition_n5t50"), "Start", "shootW", SubResource("AnimationNodeStateMachineTransition_b8bwo"), "shootW", "End", SubResource("AnimationNodeStateMachineTransition_d4tn3"), "Start", "shootS", SubResource("AnimationNodeStateMachineTransition_hs11t"), "shootS", "End", SubResource("AnimationNodeStateMachineTransition_jw1rf")]
+graph_offset = Vector2(336.2912, -225.43579)
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_imrc1"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_j82pg"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_j82pg"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3wvjm"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3p1tu"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_3wvjm"]
+states/Idle/node = SubResource("AnimationNodeAnimation_imrc1")
+states/Idle/position = Vector2(408.24692, 101.48148)
+states/Walk/node = SubResource("AnimationNodeAnimation_j82pg")
+states/Walk/position = Vector2(407.7037, -3.3333378)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_j82pg"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_3wvjm"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_3p1tu")]
+graph_offset = Vector2(0, -103.927376)
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_j82pg"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_l4vrv"]
+graph_offset = Vector2(-605.686, 204.42424)
+nodes/output/position = Vector2(293.33334, 253.33333)
+nodes/MoveStateMachine/node = SubResource("AnimationNodeStateMachine_3wvjm")
+nodes/MoveStateMachine/position = Vector2(-426.66666, 173.33333)
+nodes/OneShot/node = SubResource("AnimationNodeOneShot_j82pg")
+nodes/OneShot/position = Vector2(-57.858643, 320)
+nodes/ActionStateMachine/node = SubResource("AnimationNodeStateMachine_imrc1")
+nodes/ActionStateMachine/position = Vector2(-613.3333, 413.33334)
+node_connections = [&"output", 0, &"OneShot", &"OneShot", 0, &"MoveStateMachine", &"OneShot", 1, &"ActionStateMachine"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_71tpe"]
+size = Vector2(20, 12.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j5h83"]
+size = Vector2(15.5, 15.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qoydp"]
+size = Vector2(35, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sp6h7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gmjkn"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i181k"]
+height = 38.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i181k"]
+size = Vector2(26, 30)
+
+[node name="Crino" type="CharacterBody2D" unique_id=928671225]
+script = ExtResource("1_s03lr")
+metadata/_edit_vertical_guides_ = [-10.0, 5.0]
+metadata/_edit_horizontal_guides_ = [26.0]
+
+[node name="Animation" type="Node" parent="." unique_id=1485965326]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Animation" unique_id=13754836]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_lodjj")
+autoplay = &"Idle"
+
+[node name="AnimationTree" type="AnimationTree" parent="Animation" unique_id=239288052]
+root_node = NodePath("../../..")
+tree_root = SubResource("AnimationNodeBlendTree_l4vrv")
+anim_player = NodePath("../AnimationPlayer")
+parameters/OneShot/active = false
+parameters/OneShot/internal_active = false
+parameters/OneShot/request = 0
+parameters/OneShot/observer = null
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1446470081]
+
+[node name="Idle" type="Sprite2D" parent="Node2D" unique_id=1574314756]
+scale = Vector2(0.42647058, 0.42647058)
+texture = ExtResource("1_3hojx")
+hframes = 12
+vframes = 14
+frame = 2
+
+[node name="AttackArea" type="Node2D" parent="Node2D" unique_id=972531603]
+
+[node name="attackG1" type="Area2D" parent="Node2D/AttackArea" unique_id=542155655]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/AttackArea/attackG1" unique_id=1550097247]
+position = Vector2(11, 2)
+shape = SubResource("RectangleShape2D_71tpe")
+debug_color = Color(0.9999997, 0.010372032, 0.060235493, 0.41960785)
+
+[node name="attackG2" type="Area2D" parent="Node2D/AttackArea" unique_id=1979582839]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/AttackArea/attackG2" unique_id=1949296905]
+position = Vector2(21, 2)
+shape = SubResource("RectangleShape2D_j5h83")
+debug_color = Color(0.99844056, 0, 0.15342996, 0.41960785)
+
+[node name="attackG3" type="Area2D" parent="Node2D/AttackArea" unique_id=1430226008]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/AttackArea/attackG3" unique_id=559336412]
+position = Vector2(32.5, 2.5)
+shape = SubResource("RectangleShape2D_qoydp")
+debug_color = Color(0.99690956, 0, 0.18650219, 0.41960785)
+
+[node name="attackW" type="Area2D" parent="Node2D/AttackArea" unique_id=1147934829]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/AttackArea/attackW" unique_id=1707857980]
+position = Vector2(9, -13)
+shape = SubResource("RectangleShape2D_sp6h7")
+debug_color = Color(0.9999998, 0.012140645, 0.05033476, 0.41960785)
+
+[node name="attackS" type="Area2D" parent="Node2D/AttackArea" unique_id=1745120897]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/AttackArea/attackS" unique_id=527342161]
+position = Vector2(14, 18)
+shape = SubResource("RectangleShape2D_gmjkn")
+debug_color = Color(0.99875396, 0, 0.14569595, 0.41960785)
+
+[node name="BodyCollision" type="CollisionShape2D" parent="." unique_id=935101165]
+position = Vector2(0, 6)
+shape = SubResource("CapsuleShape2D_i181k")
+
+[node name="hitwallArea" type="Area2D" parent="." unique_id=1173437214]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitwallArea" unique_id=1209279587]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_i181k")
+debug_color = Color(0.67200077, 0.50864774, 0, 0.41960785)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=716078739]
+zoom = Vector2(3, 3)
+
+[connection signal="body_entered" from="hitwallArea" to="." method="_on_hitwall_area_body_entered"]
+[connection signal="body_exited" from="hitwallArea" to="." method="_on_hitwall_area_body_exited"]

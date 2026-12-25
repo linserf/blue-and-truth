@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dgmrlrj0tfww"]
+
+[ext_resource type="Texture2D" uid="uid://dj5xhiaacm0lx" path="res://assets/graphics/projectile/shootW.png" id="1_bp8bm"]
+[ext_resource type="Script" uid="uid://cj47lx6ylasof" path="res://scenes/projectile/bullet_w.gd" id="1_kwrec"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kwrec"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j5h83"]
+size = Vector2(55, 43)
+
+[node name="BulletW" type="RigidBody2D" unique_id=224366645]
+collision_layer = 2
+physics_material_override = SubResource("PhysicsMaterial_kwrec")
+script = ExtResource("1_kwrec")
+metadata/_edit_horizontal_guides_ = [23.0]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=671348055]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_j5h83")
+
+[node name="ShootW" type="Sprite2D" parent="." unique_id=319755494]
+position = Vector2(9.536743e-07, -9.536743e-07)
+scale = Vector2(0.37695313, 0.37695313)
+texture = ExtResource("1_bp8bm")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

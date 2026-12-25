@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dffbl4ydfnyqn"]
+
+[ext_resource type="Script" uid="uid://dq08gwvr1iuf7" path="res://scenes/UI/player_info_bar.gd" id="1_ej7wf"]
+[ext_resource type="Texture2D" uid="uid://bwkb8xw3dy3hf" path="res://assets/graphics/UI/1PlifeGage.png" id="1_xtpeu"]
+[ext_resource type="Texture2D" uid="uid://27y5tqp6sp52" path="res://assets/graphics/UI/1PlifeBar.png" id="2_ej7wf"]
+
+[node name="PlayerInfoBar" type="Control" unique_id=130018078]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ej7wf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=704184197]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="VBoxContainer" unique_id=388613836]
+layout_mode = 2
+value = 100.0
+texture_under = ExtResource("1_xtpeu")
+texture_progress = ExtResource("2_ej7wf")
+texture_progress_offset = Vector2(34.125, 8.895)
+
+[node name="TextureProgressBar2" type="TextureProgressBar" parent="VBoxContainer" unique_id=793561275]
+layout_mode = 2
+value = 100.0
+texture_under = ExtResource("1_xtpeu")
+texture_progress = ExtResource("2_ej7wf")
+texture_progress_offset = Vector2(34.2, 8.93)
+tint_progress = Color(0, 0.41960785, 1, 1)

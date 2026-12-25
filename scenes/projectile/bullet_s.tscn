@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://lb87sw55xnu0"]
+
+[ext_resource type="Script" uid="uid://5ajexsx66iw8" path="res://scenes/projectile/bullet_s.gd" id="1_gkq8j"]
+[ext_resource type="Texture2D" uid="uid://bs67d6cb36ta4" path="res://assets/graphics/projectile/shootS.png" id="1_xpw3q"]
+[ext_resource type="Texture2D" uid="uid://dmolcd6oyclrm" path="res://assets/graphics/projectile/shootS_per.png" id="2_b3jr3"]
+[ext_resource type="Shader" uid="uid://dfurxae2186p8" path="res://scenes/projectile/bullet_s_orbit.gdshader" id="3_orbit"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xpw3q"]
+size = Vector2(32, 12)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_orbit"]
+shader = ExtResource("3_orbit")
+shader_parameter/orbit_radii = Vector2(25, 4.5)
+shader_parameter/turns_per_second = 4.0
+
+[node name="bulletS" type="Area2D" unique_id=1164864587]
+script = ExtResource("1_gkq8j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2001100420]
+shape = SubResource("RectangleShape2D_xpw3q")
+
+[node name="Visual" type="Node2D" parent="." unique_id=1737851138]
+z_index = 1
+scale = Vector2(1.3, 1.3)
+
+[node name="ShootS" type="Sprite2D" parent="Visual" unique_id=661859892]
+position = Vector2(4.6561356, -8.310061)
+scale = Vector2(0.102294914, 0.102294914)
+texture = ExtResource("1_xpw3q")
+
+[node name="ShootS2" type="Sprite2D" parent="Visual" unique_id=1282018501]
+position = Vector2(0.6561362, -10.310061)
+scale = Vector2(0.11847026, 0.11847026)
+texture = ExtResource("1_xpw3q")
+
+[node name="ShootS3" type="Sprite2D" parent="Visual" unique_id=2035979873]
+position = Vector2(8.6561365, -9.310061)
+scale = Vector2(0.097721845, 0.1094406)
+texture = ExtResource("1_xpw3q")
+
+[node name="ShootS4" type="Sprite2D" parent="Visual" unique_id=430138393]
+position = Vector2(-5.343864, -7.3100615)
+scale = Vector2(0.07155179, 0.08974167)
+texture = ExtResource("1_xpw3q")
+
+[node name="ShootS5" type="Sprite2D" parent="Visual" unique_id=1004618692]
+position = Vector2(-9.3438635, -9.310062)
+scale = Vector2(0.066736825, 0.1049815)
+texture = ExtResource("1_xpw3q")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1772280211]
+z_index = 1
+amount = 30
+texture = ExtResource("2_b3jr3")
+lifetime = 0.5
+process_material = SubResource("ShaderMaterial_orbit")
+
+[node name="fadeTimer1" type="Timer" parent="." unique_id=1263589863]
+wait_time = 30.0
+
+[node name="fadeTimer2" type="Timer" parent="." unique_id=1500241674]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="timeout" from="fadeTimer1" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="fadeTimer2" to="." method="_on_fade_timer_2_timeout"]

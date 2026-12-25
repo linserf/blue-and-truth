@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://pxe6wkekbehi"]
+
+[ext_resource type="Script" uid="uid://uac36npp85qg" path="res://scenes/characters/enemy/enemy.gd" id="1_7jlhe"]
+[ext_resource type="Texture2D" uid="uid://opatro55wbbs" path="res://assets/graphics/other/Male Skin1.png" id="1_40cp4"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i181k"]
+radius = 7.0
+height = 46.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i181k"]
+size = Vector2(17, 45)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iosq4"]
+radius = 100.005
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fqxqh"]
+radius = 13.0
+
+[node name="enemy" type="CharacterBody2D" unique_id=1943549312]
+script = ExtResource("1_7jlhe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1357642020]
+position = Vector2(0, 11)
+shape = SubResource("CapsuleShape2D_i181k")
+
+[node name="Visual" type="Node2D" parent="." unique_id=1858402780]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual" unique_id=912837200]
+texture = ExtResource("1_40cp4")
+hframes = 10
+vframes = 7
+
+[node name="Area2D" type="Area2D" parent="Visual" unique_id=378067811]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visual/Area2D" unique_id=1042388908]
+position = Vector2(-0.5, 9.5)
+shape = SubResource("RectangleShape2D_i181k")
+debug_color = Color(0.9946477, 0, 0.22611174, 0.41960785)
+
+[node name="SearchPlayerArea" type="Area2D" parent="." unique_id=1755717116]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SearchPlayerArea" unique_id=799461015]
+shape = SubResource("CircleShape2D_iosq4")
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=413773748]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=878585808]
+shape = SubResource("CircleShape2D_fqxqh")
+debug_color = Color(0.7602693, 0.45274252, 0, 0.41960785)
+
+[connection signal="hit_received" from="." to="." method="_on_hit_received"]
