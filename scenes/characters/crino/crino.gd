@@ -9,7 +9,9 @@ var jump_length: int = 500
 var is_hitwall: bool = false
 var crush: bool = false
 var health: int = 100
-var mana: int = 100
+var mana: float = 100
+
+var mana_recover_timer:float
 
 enum AttackSPhase { NONE, START, MIDDLE, END }
 var attack_s_phase : AttackSPhase = AttackSPhase.NONE
@@ -40,6 +42,8 @@ signal fire()
 func _ready() -> void:
 	add_to_group(Globle.CRINO_GROUP)
 	health = 100
+	mana = 100
+	mana_recover_timer =0
 	$"../CanvasLayer/PlayerInfoBar".update_hp(health)
 	$"../CanvasLayer/PlayerInfoBar".update_mp(mana)
 	for attack_type in attack_areas:
@@ -62,6 +66,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_update_attack_s(delta)
 	anime()
+	mana_recover(delta)
 	if last_action == Globle.action.jump and is_on_floor():
 		animation_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 	if is_flashstep and is_hitwall:
@@ -88,6 +93,7 @@ func get_input():
 		action_state_machine.travel("jump")
 		animation_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	if (Input.is_action_just_pressed("flashstep") and not is_hitwall and can_break):
+		consume_mana(10)
 		last_action = Globle.action.flshstep
 		is_flashstep = true
 		action_state_machine.travel("flashstep" )
@@ -155,17 +161,21 @@ func hit_end():
 	Globle.enable_attack_area = Globle.attack_area_e.idle
 	
 func shoot():
+	consume_mana(10)
 	shot.emit(Vector2($".".position.x+(17*face),$".".position.y),Vector2(1*face,0),Globle.shoot_type.shoot)
 
 func shoot_air():
+	consume_mana(10)
 	shot.emit(Vector2($".".position.x+(17*face),$".".position.y),Vector2(1*face,0.7),Globle.shoot_type.shoot_air)
 
 func shootW_start():
+	consume_mana(10)
 	shot.emit(Vector2($".".position.x,$".".position.y-30),Vector2(face,0),Globle.shoot_type.shootW)
 
 func shootW_fire():
 	fire.emit()
 func shootS():
+	consume_mana(10)
 	shot.emit(Vector2($".".position.x+5*face,$".".position.y+26),Vector2(0,0),Globle.shoot_type.shootS)
 
 func choos_attack_area():
@@ -257,9 +267,21 @@ func take_damage(amount: int) -> void:
 
 
 func update_health(delta):
-	health +=delta
+	health = min(health+delta,100)
 	$"../CanvasLayer/PlayerInfoBar".update_hp(health)
 	
 func update_mana(delta):
-	mana +=delta
+	mana = min(mana+delta,100)
 	$"../CanvasLayer/PlayerInfoBar".update_mp(mana)
+
+func consume_mana(consumption):
+	update_mana(-consumption)
+	mana_recover_timer = 0.5
+	
+
+func mana_recover(delta):
+	mana_recover_timer -= delta
+	if mana_recover_timer <=0:
+		update_mana(50*delta)
+		
+	

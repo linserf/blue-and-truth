@@ -1095,7 +1095,7 @@ shape = SubResource("RectangleShape2D_i181k")
 debug_color = Color(0.67200077, 0.50864774, 0, 0.41960785)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=716078739]
-zoom = Vector2(3, 3)
+zoom = Vector2(3.5, 3.5)
 
 [connection signal="body_entered" from="hitwallArea" to="." method="_on_hitwall_area_body_entered"]
 [connection signal="body_exited" from="hitwallArea" to="." method="_on_hitwall_area_body_exited"]

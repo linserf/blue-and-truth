@@ -27,4 +27,4 @@ value = 100.0
 texture_under = ExtResource("1_xtpeu")
 texture_progress = ExtResource("2_ej7wf")
 texture_progress_offset = Vector2(34.2, 8.93)
-tint_progress = Color(0, 0.41960785, 1, 1)
+tint_progress = Color(0, 0, 2.3133948, 1)

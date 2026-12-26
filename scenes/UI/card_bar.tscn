@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://b2kp5a2cj6i75"]
+
+[ext_resource type="Texture2D" uid="uid://bbx6gt3go4s6k" path="res://assets/graphics/UI/cardGaugeBigB.png" id="1_7p563"]
+[ext_resource type="Script" uid="uid://cgt2uu6qish61" path="res://scenes/UI/card_bar.gd" id="1_pntjx"]
+[ext_resource type="Texture2D" uid="uid://d1rrlx04yyv6h" path="res://assets/graphics/UI/cardBarBigB.png" id="2_usk6j"]
+[ext_resource type="Texture2D" uid="uid://00pr2ujg0n0f" path="res://assets/graphics/spellcard/card200.png" id="3_pntjx"]
+
+[node name="CardBar" type="Control" unique_id=733540897]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pntjx")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1861542434]
+layout_mode = 1
+anchors_preset = -1
+offset_right = 45.0
+offset_bottom = 70.0
+value = 100.0
+fill_mode = 3
+texture_under = ExtResource("1_7p563")
+texture_progress = ExtResource("2_usk6j")
+texture_progress_offset = Vector2(2, 2)
+
+[node name="TextureRect" type="TextureRect" parent="TextureProgressBar" unique_id=2018624640]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.5
+offset_top = -32.5
+offset_right = 20.5
+offset_bottom = 32.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_pntjx")
+
+[node name="TextureProgressBar2" type="TextureProgressBar" parent="." unique_id=1120597185]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.025
+anchor_top = 0.025
+anchor_right = 0.025
+anchor_bottom = 0.025
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.6, 0.6)
+value = 100.0
+fill_mode = 3
+texture_under = ExtResource("1_7p563")
+texture_progress = ExtResource("2_usk6j")
+texture_progress_offset = Vector2(2, 2)
+
+[node name="TextureRect" type="TextureRect" parent="TextureProgressBar2" unique_id=437955741]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.5
+offset_top = -32.5
+offset_right = 20.5
+offset_bottom = 32.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_pntjx")
+
+[node name="TextureProgressBar3" type="TextureProgressBar" parent="." unique_id=220527542]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04
+anchor_top = 0.027
+anchor_right = 0.04
+anchor_bottom = 0.027
+offset_right = 45.0
+offset_bottom = 70.0
+scale = Vector2(0.6, 0.6)
+value = 100.0
+fill_mode = 3
+texture_under = ExtResource("1_7p563")
+texture_progress = ExtResource("2_usk6j")
+texture_progress_offset = Vector2(2, 2)
+
+[node name="TextureRect" type="TextureRect" parent="TextureProgressBar3" unique_id=1125759626]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.5
+offset_top = -32.5
+offset_right = 20.5
+offset_bottom = 32.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_pntjx")
+
+[node name="TextureProgressBar4" type="TextureProgressBar" parent="." unique_id=2021921519]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.055
+anchor_top = 0.029
+anchor_right = 0.055
+anchor_bottom = 0.029
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.6, 0.6)
+value = 100.0
+fill_mode = 3
+texture_under = ExtResource("1_7p563")
+texture_progress = ExtResource("2_usk6j")
+texture_progress_offset = Vector2(2, 2)
+
+[node name="TextureRect" type="TextureRect" parent="TextureProgressBar4" unique_id=2040592260]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.5
+offset_top = -32.5
+offset_right = 20.5
+offset_bottom = 32.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_pntjx")
+
+[node name="TextureProgressBar5" type="TextureProgressBar" parent="." unique_id=1250282962]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.07
+anchor_top = 0.031
+anchor_right = 0.07
+anchor_bottom = 0.031
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.6, 0.6)
+value = 100.0
+fill_mode = 3
+texture_under = ExtResource("1_7p563")
+texture_progress = ExtResource("2_usk6j")
+texture_progress_offset = Vector2(2, 2)
+
+[node name="TextureRect" type="TextureRect" parent="TextureProgressBar5" unique_id=1337049055]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.5
+offset_top = -32.5
+offset_right = 20.5
+offset_bottom = 32.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_pntjx")
