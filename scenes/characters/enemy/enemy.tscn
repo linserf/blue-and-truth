@@ -11,7 +11,7 @@ height = 46.0
 size = Vector2(17, 45)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_iosq4"]
-radius = 187.04277
+radius = 53.037724
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fqxqh"]
 radius = 13.0

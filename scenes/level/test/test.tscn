@@ -1952,7 +1952,10 @@ tile_set = SubResource("TileSet_i181k")
 position = Vector2(199, -191)
 
 [node name="enemy2" parent="." unique_id=434265995 instance=ExtResource("3_mlwsi")]
-position = Vector2(270, -310)
+position = Vector2(343, -129)
+
+[node name="enemy3" parent="." unique_id=224062251 instance=ExtResource("3_mlwsi")]
+position = Vector2(454, -176)
 
 [node name="Bullets" type="Node2D" parent="." unique_id=190141089]
 
@@ -1967,7 +1970,6 @@ scale = Vector2(2, 2)
 
 [node name="CardBar" parent="CanvasLayer" unique_id=733540897 instance=ExtResource("6_fqxqh")]
 anchors_preset = -1
-offset_left = 0.0
 offset_top = 911.0
 offset_right = 0.0
 offset_bottom = 911.0

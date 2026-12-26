@@ -9,6 +9,9 @@ var health:int =100
 
 var hit_recover_timer : float
 
+var last_action
+var last_vel
+
 @export_group("Movement")
 @export var move_speed: float = 60.0
 @export var chase_speed: float = 90.0
@@ -238,20 +241,29 @@ func _jump() -> void:
 # ---------- 受击（原有逻辑） ----------
 
 func enter_hit(hit_or_shoot:int,type:int):
+	if(state != State.HIT):
+		last_action = state
 	state = State.HIT
 	velocity.x = 0
 	if(hit_or_shoot==0):
 		print("hit",type)
-		hit_recover_timer = 0.1
+		hit_recover_timer = 1
 	else:
 		print("shoot",type)
-		hit_recover_timer = 0.1
+		hit_recover_timer = 1
 		
 func _update_hit(delta):
 	hit_recover_timer -= delta
 	if hit_recover_timer<=0:
-		state = State.IDLE
-
+		match last_action:
+			State.PATROL:
+				_enter_patrol()
+			State.CHASE:
+				state = State.CHASE
+			State.ATTACK:
+				_start_attack()
+			State.IDLE:
+				state = State.IDLE
 
 
 
@@ -279,11 +291,12 @@ func _on_attack_hit(attack_type: Globle.attack_area_e) -> void:
 
 func is_shot(shoot_type:Globle.shoot_type):
 	health -= 20
-	$"../CanvasLayer/CardBar".change_proggress(10)
+	$"../CanvasLayer/CardBar".change_proggress(50)
 	enter_hit(1,shoot_type)
 
 
 func _on_hit_received(_attack_type: int) -> void:
 	health -= 20
-	$"../CanvasLayer/CardBar".change_proggress(10)
+	$"../CanvasLayer/CardBar".change_proggress(50)
 	enter_hit(0,_attack_type)
+	

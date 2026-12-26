@@ -75,7 +75,7 @@ func _physics_process(delta: float) -> void:
 	if is_flashstep and is_hitwall:
 		is_flashstep = false
 		animation_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
-
+	
 	
 	
 func apply_gravity(delta):
@@ -134,7 +134,9 @@ func get_input():
 			else:
 				action_state_machine.travel("shoot")
 			animation_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
-	
+	if Input.is_action_just_pressed("spellcard") and mana >=20 and $"../CanvasLayer/CardBar".check_cost():
+		cast_spellcard()
+		
 	
 		
 	
@@ -288,4 +290,30 @@ func mana_recover(delta):
 	if mana_recover_timer <=0:
 		update_mana(50*delta)
 		
-	
+func cast_spellcard():
+	var card = $"../CanvasLayer/CardBar".get_card()
+	$"../CanvasLayer/CardBar".cost_card()
+	consume_mana(20)
+	match card:
+		0:
+			print("Icicle_Machine_Gun")
+		1:
+			print("Frost_Columns")
+		2:
+			print("Cold_Sprinkler")
+		3:
+			print("Super_Ice_Kick")
+		4:
+			print("Perfect_Freeze")
+		5:
+			print("Fairy_Spin")
+		6:
+			print("Ice_Tornado")
+		7:
+			print("Sword_Freezer")
+		8:
+			print("Great_Crusher")
+		9:
+			print("Freeze_Atmosphere")	
+		10:
+			print("Insta_Freeze_Beam")

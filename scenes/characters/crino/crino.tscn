@@ -1043,8 +1043,6 @@ size = Vector2(26, 30)
 
 [node name="Crino" type="CharacterBody2D" unique_id=928671225]
 script = ExtResource("1_s03lr")
-metadata/_edit_vertical_guides_ = [-10.0, 5.0]
-metadata/_edit_horizontal_guides_ = [26.0]
 
 [node name="Animation" type="Node" parent="." unique_id=1485965326]
 
