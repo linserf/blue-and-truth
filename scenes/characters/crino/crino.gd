@@ -11,6 +11,7 @@ var crush: bool = false
 var health: int = 100
 var mana: float = 100
 
+
 var mana_recover_timer:float
 
 enum AttackSPhase { NONE, START, MIDDLE, END }
@@ -22,6 +23,8 @@ var attack_s_timer : float = 0.0
 @export var can_break :bool = true
 @export var is_hover :bool = false
 @export var is_done:bool = false
+
+@export var move:bool = true
 
 signal shot(pos,dir,shoot_type)
 signal fire()
@@ -79,7 +82,8 @@ func apply_gravity(delta):
 	velocity.y += get_gravity().y * delta
 	
 func get_input():
-	if (is_on_floor() or (can_break and not is_on_floor())):
+
+	if (is_on_floor() or (can_break and not is_on_floor())) and move :
 		direction_x = Input.get_axis("left","right")
 	else:
 		direction_x = 0
@@ -92,7 +96,7 @@ func get_input():
 		velocity.y += -jump_length
 		action_state_machine.travel("jump")
 		animation_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
-	if (Input.is_action_just_pressed("flashstep") and not is_hitwall and can_break):
+	if (Input.is_action_just_pressed("flashstep") and not is_hitwall and can_break and mana >=10):
 		consume_mana(10)
 		last_action = Globle.action.flshstep
 		is_flashstep = true
@@ -116,7 +120,7 @@ func get_input():
 			else:
 				action_state_machine.travel("attackG1")
 				animation_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
-	if Input.is_action_just_pressed("shoot") and can_break :
+	if Input.is_action_just_pressed("shoot") and can_break and mana >=10 :
 		if (Input.is_action_pressed("W")):
 			action_state_machine.travel("shootW")
 			animation_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)

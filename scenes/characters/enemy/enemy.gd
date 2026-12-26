@@ -279,9 +279,11 @@ func _on_attack_hit(attack_type: Globle.attack_area_e) -> void:
 
 func is_shot(shoot_type:Globle.shoot_type):
 	health -= 20
+	$"../CanvasLayer/CardBar".change_proggress(10)
 	enter_hit(1,shoot_type)
 
 
 func _on_hit_received(_attack_type: int) -> void:
 	health -= 20
+	$"../CanvasLayer/CardBar".change_proggress(10)
 	enter_hit(0,_attack_type)
